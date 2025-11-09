@@ -86,8 +86,8 @@
 <!-- /HEADER REDUCAR -->
 
 <!-- NAV NUEVO -->
-<nav class="header-centro active">
-  <div class="icono-header" data-tooltip="Notificaciones">
+<nav class="header-centro ">
+  <div class="icono-header active" data-tooltip="Notificaciones">
     <a href="{{ route('materias.show', $materia->id) }}"><i class="fa-solid fa-table-columns"></i></a>
   </div>
   <div class="icono-header" data-tooltip="Promedios">

@@ -14,52 +14,42 @@
     <!-- MENU REDUCAR -->
     <button id="abrirMenu">☰</button>
 
+
     <nav id="menuLateral" class="cerrado">
         <button id="cerrarMenu">×</button>
-        
+       
         <ul>
-            <li><a href="{{ route ('materias.index')}}">Inicio <i class="fa-solid fa-house"></i></a></li>
-
-    @if (auth()->user()->role === 'alumno')
-    <li><a href="{{ route('calendario.index') }}">Horarios <i class="fa-solid fa-calendar"></i></a></li>
-    @endif
-        @if (auth()->user()->role === 'alumno' || auth()->user()->role === 'profesor')
-    <li><a href="{{ route('perfil.show', Auth::user()->id) }}"> Mis Datos <i class="fa-solid fa-user"></i></a></li>
-        @endif
-    @if (Auth::user()->role === 'directivo')
-    <li><a href="{{ route('tokens.index') }}">Crear Usuarios <i class="fa-solid fa-ticket"></i></a></li>
-    <li><a href="{{ route('tokens.listar') }}">Lista de Codigos Creados <i class="fa-solid fa-list"></i></a></li>
-    <li><a href="{{ route('perfiles.index') }}">Perfiles de Usuarios<i class="fa-solid fa-user"></i></a></li>
-    @endif
- 
-    <li>
-        <a href="#" 
-          onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-          Cerrar Sesión <i class="fa-solid fa-right-from-bracket"></i>
-        </a>
-
-        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-            @csrf
-        </form>
-    </li>
-    </ul>
+            <li><a href="{{ route('materias.index')}}">Inicio <i class="fa-solid fa-house"></i></a></li>
+            <li><a href="{{ route('tokens.index') }}">Crear Usuarios <i class="fa-solid fa-ticket"></i></a></li>
+            <li><a href="{{ route('tokens.listar') }}">Lista de Usuarios Creados <i class="fa-solid fa-list"></i></a></li>
+            <li><a href="{{ route('perfiles.index') }}">Ver Perfiles <i class="fa-solid fa-address-book"></i></a></li>
+            <li>
+                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                    Cerrar Sesión <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                    @csrf
+                </form>
+            </li>
+        </ul>
     </nav>
-    
+   
     <script>
         const menu = document.getElementById('menuLateral');
         const abrir = document.getElementById('abrirMenu');
         const cerrar = document.getElementById('cerrarMenu');
-      
+     
         abrir.addEventListener('click', () => {
             menu.classList.add('abierto');
             abrir.classList.add('oculto');
         });
-      
+     
         cerrar.addEventListener('click', () => {
             menu.classList.remove('abierto');
             abrir.classList.remove('oculto');
         });
     </script>
+
 
     <main class="content">
         <!-- HEADER REDUCAR -->
@@ -79,6 +69,7 @@
             </div>
         </header>
 
+
         <!-- Alertas -->
         @if(session('success'))
             <div class="contnotis" style="max-width: 800px; margin: 20px auto;">
@@ -87,6 +78,7 @@
                 </div>
             </div>
         @endif
+
 
         @if($errors->any())
             <div class="contnotis" style="max-width: 800px; margin: 20px auto;">
@@ -101,34 +93,22 @@
             </div>
         @endif
 
+
         <div class="contnotis" style="max-width: 700px;">
             <div class="notis">
                 <strong style="font-size: 18px; color: #007c00; margin-bottom: 20px; display: block;">
                     Completá los datos para generar un código de registro
                 </strong>
 
+
                 <form action="{{ route('tokens.store') }}" method="POST">
                     @csrf
-                    
-                    <div style="margin: 20px 0;">
-                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">
-                            Curso <span style="color: red;">*</span>
-                        </label>
-                        <select name="curso_id" class="filtro-cursos" style="width: 100%;" required>
-                            <option value="">Seleccionar curso...</option>
-                            @foreach($cursos as $curso)
-                                <option value="{{ $curso->id }}" {{ old('curso_id') == $curso->id ? 'selected' : '' }}>
-                                    {{ $curso->año }}º {{ $curso->division }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
+                   
                     <div style="margin: 20px 0;">
                         <label style="display: block; font-weight: 600; margin-bottom: 8px;">
                             Rol <span style="color: red;">*</span>
                         </label>
-                        <select name="role" class="filtro-cursos" style="width: 100%;" required>
+                        <select name="role" id="selectRole" class="filtro-cursos" style="width: 100%;" required>
                             <option value="">Seleccionar rol...</option>
                             @foreach($roles as $rol)
                                 <option value="{{ $rol }}" {{ old('role') == $rol ? 'selected' : '' }}>
@@ -138,6 +118,22 @@
                         </select>
                     </div>
 
+
+                    <div id="divCurso" style="margin: 20px 0;">
+                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">
+                            Curso <span style="color: red;" id="requiredCurso">*</span>
+                        </label>
+                        <select name="curso_id" id="selectCurso" class="filtro-cursos" style="width: 100%;" required>
+                            <option value="">Seleccionar curso...</option>
+                            @foreach($cursos as $curso)
+                                <option value="{{ $curso->id }}" {{ old('curso_id') == $curso->id ? 'selected' : '' }}>
+                                    {{ $curso->año }}º {{ $curso->division }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+
                     <div style="text-align: center; margin-top: 30px;">
                         <button type="submit" class="boton entrar" style="font-size: 16px; padding: 12px 40px;">
                             🎯 Generar Código
@@ -145,6 +141,7 @@
                     </div>
                 </form>
             </div>
+
 
             <!-- Info adicional -->
             <div class="notis" style="background: #e3f2fd; border-left: 5px solid #2196f3;">
@@ -158,5 +155,38 @@
             </div>
         </div>
     </main>
+
+
+    <script>
+        // Script para mostrar/ocultar curso segun el rol
+        const selectRole = document.getElementById('selectRole');
+        const divCurso = document.getElementById('divCurso');
+        const selectCurso = document.getElementById('selectCurso');
+        const requiredCurso = document.getElementById('requiredCurso');
+
+
+        selectRole.addEventListener('change', function() {
+            if (this.value === 'profesor' || this.value === 'directivo') {
+                // Ocultar y deshabilitar el select de curso
+                divCurso.style.display = 'none';
+                selectCurso.removeAttribute('required');
+                selectCurso.value = ''; // Limpiar seleccion
+                requiredCurso.style.display = 'none';
+            } else {
+                // Mostrar y habilitar el select de curso
+                divCurso.style.display = 'block';
+                selectCurso.setAttribute('required', 'required');
+                requiredCurso.style.display = 'inline';
+            }
+        });
+
+
+        // Ejecutar al cargar por si hay un rol pre-seleccionado
+        if (selectRole.value === 'profesor' || selectRole.value === 'directivo') {
+            divCurso.style.display = 'none';
+            selectCurso.removeAttribute('required');
+        }
+    </script>
 </body>
 </html>
+

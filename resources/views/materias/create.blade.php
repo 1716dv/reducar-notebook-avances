@@ -136,9 +136,9 @@
                 <option value="6">Sábado</option>
             </select>
         <label>de:</label>
-                <input class="inputt" type="time" name="horarios[0][hora_inicio]" required>
+                <input class="inputt" type="time" name="horarios[${horarioIndex}][hora_inicio]" required>
         <label>a:</label>
-                <input class="inputt" type="time" name="horarios[0][hora_fin]" required>
+                <input class="inputt" type="time" name="horarios[${horarioIndex}][hora_fin]" required>
             <button class="boton eliminar chico" type="button" onclick="eliminarHorario(this)">Eliminar</button>
         `;
         container.appendChild(div);
